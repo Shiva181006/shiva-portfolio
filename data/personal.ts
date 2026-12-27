@@ -15,16 +15,16 @@ export const personalInfo: PersonalInfo = {
     "I'm Shiva Kasaudhan, a Full-Stack Developer building scalable web applications and AI-powered solutions with modern technologies.",
   location: "Gurgaon, Haryana, India",
   email: "shivakasaudhan817@gmail.com",
-  phone: "+91 73984 19325",
+  phone: "+91 7398419325",
   // Editable availability badge — update label or set active: false as needed
   availability: {
     active: true,
     label: "Open to Software & Full-Stack Roles",
     editableNote: "Editable status in data/personal.ts",
   },
-  // Primary resume URL extracted from existing portfolio; drop a PDF at public/resume/ to host locally
+  // Opens branded in-app PDF viewer in a new tab with one-click download button
   resume: {
-    url: "https://drive.google.com/file/d/1VZQrrhFqv1eo_pYZmuJv_TzGL6RmMbaV/view?preview",
+    url: "/resume",
     localFallbackPath: "/resume/Shiva_Kasaudhan_Resume.pdf",
     label: "Download Resume",
   },
@@ -98,11 +98,8 @@ export const personalInfo: PersonalInfo = {
     {
       id: "leetcode",
       label: "LeetCode",
-      handle: "Add profile URL",
-      // Placeholder — update with your verified LeetCode profile URL in data/personal.ts
-      href: null,
-      isPlaceholder: true,
-      placeholderNote: "Editable placeholder: set your LeetCode URL in data/personal.ts",
+      handle: "Shiva_kasaudhan",
+      href: "https://leetcode.com/u/Shiva_kasaudhan/",
     },
     {
       id: "email",

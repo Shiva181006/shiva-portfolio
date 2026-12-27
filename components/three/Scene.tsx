@@ -7,15 +7,19 @@ import { SceneFallback } from "@/components/three/SceneFallback";
 
 const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
   ssr: false,
-  loading: () => <SceneFallback />,
+  loading: () => <SceneFallback isLoading />,
 });
 
 export function Scene() {
   const webglSupported = useWebGLSupport();
   const reducedMotion = useReducedMotionPreference();
 
-  if (!webglSupported || reducedMotion) {
+  if (reducedMotion) {
     return <SceneFallback />;
+  }
+
+  if (!webglSupported) {
+    return <SceneFallback isLoading />;
   }
 
   return <HeroScene />;

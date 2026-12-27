@@ -36,12 +36,12 @@ export function SectionHeading({
         <span>{eyebrow}</span>
       </div>
 
-      <h2 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
+      <h2 className="font-display text-[clamp(1.65rem,5vw,3rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
         {title}
       </h2>
 
       {description && (
-        <p className="text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+        <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base lg:text-lg">
           {description}
         </p>
       )}

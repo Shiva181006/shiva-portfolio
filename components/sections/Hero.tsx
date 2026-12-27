@@ -15,7 +15,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-svh w-full flex-col justify-between overflow-hidden bg-[linear-gradient(180deg,#FFFDFB_0%,#F8F4EE_100%)] pt-24 pb-10 sm:pt-28"
+      className="relative flex min-h-svh w-full flex-col justify-between overflow-hidden bg-[linear-gradient(180deg,#FFFDFB_0%,#F8F4EE_100%)] pt-22 pb-8 sm:pt-28 sm:pb-10"
     >
       {/* Subtle architectural dot grid + vibrant warm studio glows */}
       <div
@@ -31,10 +31,10 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <PageContainer className="relative z-10 my-auto py-8 lg:py-10">
-        <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6">
+      <PageContainer className="relative z-10 my-auto py-4 sm:py-8 lg:py-10">
+        <div className="grid w-full grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-6">
           {/* Left column — Bold modern product headline */}
-          <div className="space-y-6 lg:col-span-6">
+          <div className="space-y-4 sm:space-y-6 lg:col-span-6">
             {personalInfo.availability.active && (
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
@@ -56,7 +56,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.08, ease: MOTION_EASE }}
-              className="font-display text-[2.6rem] leading-[1.03] font-semibold tracking-[-0.038em] text-[var(--text-primary)] sm:text-[3.5rem] lg:text-[4rem] xl:text-[4.45rem]"
+              className="font-display text-[2.15rem] leading-[1.03] font-semibold tracking-[-0.038em] text-[var(--text-primary)] sm:text-[3.5rem] lg:text-[4rem] xl:text-[4.45rem]"
             >
               Engineering{" "}
               <span className="bg-[linear-gradient(120deg,#E8503A_0%,#D9482F_55%,#B85D2B_100%)] bg-clip-text text-transparent">
@@ -69,7 +69,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.2, ease: MOTION_EASE }}
-              className="max-w-lg text-base leading-[1.7] text-[var(--text-secondary)] sm:text-[17px]"
+              className="max-w-lg text-[15px] leading-[1.68] text-[var(--text-secondary)] sm:text-[17px] sm:leading-[1.7]"
             >
               {personalInfo.heroSubheading}
             </motion.p>
@@ -118,7 +118,7 @@ export function Hero() {
           >
             <Scene />
             <p className="mt-2.5 text-center font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
-              Click cube or tabs to flip through 6 live faces
+              Drag to rotate freely · Click or use tabs to flip
             </p>
           </motion.div>
         </div>
@@ -126,8 +126,8 @@ export function Hero() {
 
       {/* Crisp bottom proof strip */}
       <PageContainer className="relative z-10 mt-4">
-        <div className="surface-card flex flex-col items-start justify-between gap-4 rounded-2xl px-5 py-4 sm:flex-row sm:items-center sm:px-6">
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
+        <div className="surface-card flex flex-col items-start justify-between gap-3 rounded-2xl px-4 py-3.5 sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-4">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8">
             {[
               { value: "8.46/10", label: "MCA Honours" },
               { value: "200+", label: "LeetCode DSA" },

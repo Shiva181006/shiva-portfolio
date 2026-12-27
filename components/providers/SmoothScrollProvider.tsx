@@ -45,6 +45,7 @@ export function SmoothScrollProvider({
         duration: 1.1,
         smoothWheel: true,
         touchMultiplier: 1.2,
+        anchors: { offset: -72 },
       }}
     >
       {children}

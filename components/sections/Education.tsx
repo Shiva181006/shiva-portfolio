@@ -19,7 +19,7 @@ export function Education() {
   return (
     <section
       id="journey"
-      className="relative border-t border-[var(--border-subtle)] bg-[#FAF8F5] py-20 lg:py-28"
+      className="relative border-t border-[var(--border-subtle)] bg-[#FAF8F5] py-14 sm:py-16 lg:py-20"
     >
       <PageContainer>
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
@@ -72,7 +72,7 @@ export function Education() {
               return (
                 <div
                   key={entry.id}
-                  className="sticky"
+                  className="relative lg:sticky"
                   style={{
                     top: `${96 + idx * 14}px`,
                     zIndex: 10 + idx,
@@ -80,13 +80,13 @@ export function Education() {
                 >
                   <article
                     className={cn(
-                      "rounded-3xl border p-6 shadow-[0_18px_42px_-24px_rgba(23,20,18,0.18)] sm:p-7",
+                      "rounded-2xl border p-4 shadow-[0_14px_34px_-22px_rgba(23,20,18,0.16)] sm:rounded-3xl sm:p-6 lg:p-7",
                       idx % 2 === 0
                         ? "border-[var(--border-subtle)] bg-white"
                         : "border-[var(--border-primary)]/20 bg-[#FFF8F5]",
                     )}
                   >
-                    <div className="flex items-start justify-between gap-4">
+                    <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-4">
                       <div className="flex items-center gap-3">
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--tint-primary)] text-[var(--accent-primary)]">
                           <Icon className="h-4.5 w-4.5" aria-hidden="true" />
@@ -103,7 +103,7 @@ export function Education() {
                       {entry.meta && <Badge tone={meta.tone}>{entry.meta}</Badge>}
                     </div>
 
-                    <h3 className="mt-4 font-display text-xl font-semibold text-[var(--text-primary)]">
+                    <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-[var(--text-primary)] sm:text-xl">
                       {entry.title}
                     </h3>
                     <p className="mt-0.5 text-xs font-medium text-[var(--text-muted)]">

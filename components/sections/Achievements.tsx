@@ -8,9 +8,9 @@ export function Achievements() {
   return (
     <section
       id="achievements"
-      className="relative border-t border-[var(--border-subtle)] bg-[#F2EEE8]/55 py-20 lg:py-28"
+      className="relative border-t border-[var(--border-subtle)] bg-[#F2EEE8]/55 py-14 sm:py-16 lg:py-20"
     >
-      <PageContainer className="space-y-14">
+      <PageContainer className="space-y-12">
         <div className="space-y-8">
           <ScrollReveal>
             <div className="space-y-2">

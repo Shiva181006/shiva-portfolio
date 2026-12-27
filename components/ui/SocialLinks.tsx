@@ -13,12 +13,14 @@ const iconMap = {
 interface SocialLinksProps {
   links: SocialLink[];
   variant?: "compact" | "labeled";
+  tone?: "light" | "dark";
   className?: string;
 }
 
 export function SocialLinks({
   links,
   variant = "compact",
+  tone = "light",
   className,
 }: SocialLinksProps) {
   return (
@@ -34,7 +36,10 @@ export function SocialLinks({
               title={social.placeholderNote ?? `${social.label} URL pending`}
               aria-label={`${social.label} profile link not yet configured`}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border border-dashed border-[var(--border-strong)] bg-[#FFFDF9]/65 font-mono text-xs text-[var(--text-muted)] backdrop-blur-sm",
+                "inline-flex items-center gap-2 rounded-full border border-dashed font-mono text-xs backdrop-blur-sm",
+                tone === "dark"
+                  ? "border-white/25 bg-white/[0.06] text-[#CFC6BF]"
+                  : "border-[var(--border-strong)] bg-[#FFFDF9]/65 text-[var(--text-muted)]",
                 variant === "compact" ? "h-10 px-3.5" : "px-4 py-2.5",
               )}
             >
@@ -55,7 +60,10 @@ export function SocialLinks({
             rel={isExternal ? "noopener noreferrer" : undefined}
             aria-label={social.label}
             className={cn(
-              "group inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[#FFFDF9]/82 text-[var(--text-secondary)] shadow-[0_1px_2px_rgba(28,23,21,0.04)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-primary)] hover:bg-[#FFFDF9] hover:text-[var(--text-primary)]",
+              "group inline-flex items-center gap-2 rounded-full border shadow-[0_1px_2px_rgba(28,23,21,0.04)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5",
+              tone === "dark"
+                ? "border-white/15 bg-white/[0.08] text-white hover:border-[#E8503A] hover:bg-white/[0.14]"
+                : "border-[var(--border-subtle)] bg-[#FFFDF9]/82 text-[var(--text-secondary)] hover:border-[var(--border-primary)] hover:bg-[#FFFDF9] hover:text-[var(--text-primary)]",
               variant === "compact"
                 ? "h-10 px-3.5 text-xs font-medium"
                 : "px-4 py-2.5 text-sm font-medium",

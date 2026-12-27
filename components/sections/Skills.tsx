@@ -27,9 +27,9 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="relative border-t border-[var(--border-subtle)] bg-[#F2EEE8] py-20 lg:py-28"
+      className="relative border-t border-[var(--border-subtle)] bg-[#F2EEE8] py-14 sm:py-16 lg:py-20"
     >
-      <PageContainer className="space-y-12">
+      <PageContainer className="space-y-10">
         <ScrollReveal>
           <SectionHeading
             index="03"
@@ -54,7 +54,7 @@ export function Skills() {
               >
                 <div
                   className={cn(
-                    "flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7 transition-all duration-200 hover:-translate-y-0.5",
+                    "flex h-full flex-col justify-between rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5 sm:rounded-3xl sm:p-7",
                     isSpotlight
                       ? "bg-[#151210] text-white shadow-[0_24px_54px_-24px_rgba(23,20,18,0.45)] border border-white/10"
                       : "surface-card surface-card-interactive",

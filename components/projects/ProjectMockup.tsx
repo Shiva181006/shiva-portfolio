@@ -30,7 +30,7 @@ function DocuCheckMockup() {
   ];
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[rgba(232,80,58,0.22)] bg-gradient-to-br from-[#FFFDF9] via-[#FDF7F2] to-[#F9ECE5] p-4 shadow-[0_18px_42px_-26px_rgba(232,80,58,0.3)] sm:p-5">
+    <div className="relative overflow-hidden rounded-2xl border border-[rgba(232,80,58,0.22)] bg-gradient-to-br from-[#FFFDF9] via-[#FDF7F2] to-[#F9ECE5] p-3.5 shadow-[0_18px_42px_-26px_rgba(232,80,58,0.3)] sm:p-5">
       {/* Top chrome */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3.5">
         <div className="flex items-center gap-2">
@@ -63,18 +63,18 @@ function DocuCheckMockup() {
         {checks.map((item) => (
           <div
             key={item.label}
-            className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[#FFFDF9] px-3 py-2.5 shadow-[0_1px_2px_rgba(28,23,21,0.03)]"
+            className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-xl border border-[var(--border-subtle)] bg-[#FFFDF9] px-2.5 py-2 shadow-[0_1px_2px_rgba(28,23,21,0.03)] sm:flex-nowrap sm:px-3 sm:py-2.5"
           >
-            <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex min-w-0 items-center gap-2">
               <CheckCircle2
                 className="h-3.5 w-3.5 shrink-0 text-[var(--accent-tertiary)]"
                 aria-hidden="true"
               />
-              <span className="truncate text-xs font-medium text-[var(--text-primary)]">
+              <span className="text-[11px] font-medium text-[var(--text-primary)] sm:truncate sm:text-xs">
                 {item.label}
               </span>
             </div>
-            <span className="shrink-0 font-mono text-[10px] font-semibold text-[#C63B27]">
+            <span className="shrink-0 pl-5 font-mono text-[10px] font-semibold text-[#C63B27] sm:pl-0">
               {item.detail}
             </span>
           </div>
@@ -90,7 +90,7 @@ function DocuCheckMockup() {
             PDF-Lib Ready
           </span>
         </div>
-        <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+        <p className="min-h-[40px] text-xs leading-relaxed text-[var(--text-secondary)]">
           {lang === "en"
             ? "Masked identifier detected cleanly. Export a verified audit summary before the 24-hour auto-retention purge runs."
             : "मास्क किया गया पहचान नंबर सत्यापित। 24 घंटे की स्वचालित समाप्ति से पहले अपनी सत्यापन PDF रिपोर्ट डाउनलोड करें।"}
@@ -223,18 +223,18 @@ function LoopLearnMockup() {
         <span className="font-mono text-[10px] font-semibold text-[#164A42]">Local Storage</span>
       </div>
 
-      <div className="mt-3.5 grid grid-cols-3 gap-2">
+      <div className="mt-3.5 grid grid-cols-3 gap-1.5 sm:gap-2">
         {intervals.map((step) => (
           <div
             key={step.days}
-            className="rounded-xl border border-[var(--border-subtle)] bg-[#FFFDF9] p-2.5 text-center shadow-[0_1px_2px_rgba(28,23,21,0.03)]"
+            className="rounded-xl border border-[var(--border-subtle)] bg-[#FFFDF9] p-2 text-center shadow-[0_1px_2px_rgba(28,23,21,0.03)] sm:p-2.5"
           >
-            <p className="font-mono text-[10px] text-[var(--text-muted)]">
+            <p className="font-mono text-[9px] text-[var(--text-muted)] sm:text-[10px]">
               {step.label}
             </p>
             <p
               className={cn(
-                "mt-1 font-display text-sm font-semibold",
+                "mt-1 font-display text-xs font-semibold sm:text-sm",
                 step.tone === "pine" && "text-[#164A42]",
                 step.tone === "coral" && "text-[#C63B27]",
                 step.tone === "bronze" && "text-[#92451C]",

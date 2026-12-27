@@ -96,24 +96,29 @@ function StackingProjectCard({
   const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
   const theme = cardThemes[project.id] ?? cardThemes.docucheck!;
 
-  // Distinct sticky top offsets so stacked edges peek out cleanly like physical Apple cards
+  // Exact desktop sticky offsets tuned so all 3 cards stack evenly with visible colored top lips
+  // and every card's bottom button clears a 768px laptop viewport comfortably.
   const stickyTopClass =
     index === 0
-      ? "top-20 sm:top-24"
+      ? "lg:top-[84px]"
       : index === 1
-        ? "top-24 sm:top-28"
-        : "top-28 sm:top-32";
+        ? "lg:top-[100px]"
+        : "lg:top-[116px]";
 
   return (
     <div
+      id={`project-${project.id}`}
       ref={cardRef}
-      className={cn("sticky pb-8 lg:pb-12", stickyTopClass)}
+      className={cn(
+        "relative scroll-mt-24 pb-4 lg:sticky lg:pb-0",
+        stickyTopClass,
+      )}
       style={{ zIndex: 10 + index }}
     >
       <motion.article
         style={{ scale }}
         className={cn(
-          "relative origin-top overflow-hidden rounded-[2rem] p-6 shadow-[0_32px_80px_-30px_rgba(23,20,18,0.42)] sm:p-8 lg:p-12",
+          "relative origin-top overflow-hidden rounded-2xl p-4 shadow-[0_24px_60px_-26px_rgba(23,20,18,0.38)] max-lg:!transform-none sm:rounded-3xl sm:p-7 lg:flex lg:min-h-[552px] lg:items-center lg:rounded-[2rem] lg:px-10 lg:py-9",
           theme.surface,
         )}
       >
@@ -123,11 +128,11 @@ function StackingProjectCard({
           aria-hidden="true"
         />
 
-        <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="relative z-10 grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
           {/* Left project story */}
-          <div className="space-y-6 lg:col-span-6">
+          <div className="space-y-4 lg:col-span-6">
             <div className="flex items-start justify-between gap-4">
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <span
                   className={cn(
                     "inline-flex items-center rounded-full px-3 py-1 font-mono text-[11px] font-medium tracking-[0.06em]",
@@ -142,7 +147,7 @@ function StackingProjectCard({
               </div>
               <span
                 className={cn(
-                  "font-display text-5xl leading-none font-bold tracking-[-0.05em] sm:text-6xl",
+                  "font-display text-4xl leading-none font-bold tracking-[-0.05em] sm:text-5xl",
                   theme.number,
                 )}
               >
@@ -150,25 +155,25 @@ function StackingProjectCard({
               </span>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2">
               <h3
                 className={cn(
-                  "font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem]",
+                  "font-display text-[clamp(1.6rem,5vw,2.4rem)] leading-[1.08] font-semibold tracking-[-0.03em]",
                   theme.title,
                 )}
               >
                 {project.name}
               </h3>
-              <p className={cn("text-sm leading-[1.72] sm:text-base", theme.body)}>
+              <p className={cn("text-sm leading-[1.62] sm:text-[15px]", theme.body)}>
                 {project.shortDescription}
               </p>
             </div>
 
             {project.metrics && (
-              <div className="grid grid-cols-2 gap-4 border-y border-white/15 py-4 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-4 border-y border-white/15 py-3 sm:grid-cols-3">
                 {project.metrics.map((m) => (
                   <div key={m.label}>
-                    <p className="font-display text-xl font-semibold text-white sm:text-2xl">
+                    <p className="font-display text-lg font-semibold text-white sm:text-xl">
                       {m.value}
                     </p>
                     <p className={cn("mt-0.5 font-mono text-[10px] tracking-[0.08em] uppercase", theme.meta)}>
@@ -179,14 +184,14 @@ function StackingProjectCard({
               </div>
             )}
 
-            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {project.keyFeatures.slice(0, 4).map((feature) => (
                 <li
                   key={feature}
-                  className={cn("flex items-start gap-2 text-xs sm:text-sm", theme.body)}
+                  className={cn("flex items-start gap-2 text-xs sm:text-[13px]", theme.body)}
                 >
                   <Check
-                    className={cn("mt-0.5 h-4 w-4 shrink-0", theme.check)}
+                    className={cn("mt-0.5 h-3.5 w-3.5 shrink-0", theme.check)}
                     aria-hidden="true"
                   />
                   <span>{feature}</span>
@@ -199,7 +204,7 @@ function StackingProjectCard({
                 <span
                   key={tech}
                   className={cn(
-                    "rounded-full px-2.5 py-1 font-mono text-[11px]",
+                    "rounded-full px-2.5 py-0.5 font-mono text-[10.5px]",
                     theme.chip,
                   )}
                 >
@@ -281,23 +286,34 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="relative border-t border-[var(--border-subtle)] bg-[#FAF8F5] py-20 lg:py-28"
+      className="relative border-t border-[var(--border-subtle)] bg-[#FAF8F5] py-14 sm:py-16 lg:py-20"
     >
-      <PageContainer className="space-y-12">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <PageContainer className="space-y-10">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
             index="02"
             eyebrow="Featured Work"
             title="Products engineered to solve real problems."
             description="Scroll down to step through the stacking showcase — select any card to inspect its architecture and tradeoffs."
           />
-          <span className="shrink-0 font-mono text-xs font-medium text-[var(--text-muted)]">
-            0{projects.length} Case Studies ↓
-          </span>
+
+          {/* Quick-jump pills so all 3 projects stay visible at a glance */}
+          <div className="flex flex-wrap items-center gap-2">
+            {projects.map((project) => (
+              <a
+                key={project.id}
+                href={`#project-${project.id}`}
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-[var(--text-primary)] shadow-[0_1px_2px_rgba(23,20,18,0.04)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+              >
+                <span className="text-[var(--accent-primary)]">{project.number}</span>
+                <span>{project.name}</span>
+              </a>
+            ))}
+          </div>
         </div>
 
-        {/* Apple / Framer Sticky Stacking Card Deck */}
-        <div className="relative space-y-6 pb-8">
+        {/* Uniform compact sticky deck — tight balanced spacing with zero dead white gaps */}
+        <div className="relative space-y-6 pb-4 lg:space-y-10 lg:pb-12">
           {projects.map((project, index) => (
             <StackingProjectCard
               key={project.id}

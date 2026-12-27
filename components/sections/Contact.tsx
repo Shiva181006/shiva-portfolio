@@ -130,12 +130,12 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative border-t border-[var(--border-subtle)] bg-[#FAF8F5] py-20 lg:py-28"
+      className="relative border-t border-[var(--border-subtle)] bg-[#FAF8F5] py-14 sm:py-16 lg:py-20"
     >
       <PageContainer>
         {/* Dramatic high-contrast dark invitation showcase container */}
         <ScrollReveal>
-          <div className="relative overflow-hidden rounded-[2rem] bg-[#151210] p-6 shadow-[0_32px_80px_-30px_rgba(23,20,18,0.45)] sm:p-10 lg:p-12">
+          <div className="relative overflow-hidden rounded-2xl bg-[#151210] p-4 shadow-[0_24px_60px_-26px_rgba(23,20,18,0.45)] sm:rounded-[2rem] sm:p-10 lg:p-12">
             <div
               className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(232,80,58,0.34),transparent_65%)] blur-3xl"
               aria-hidden="true"
@@ -151,7 +151,7 @@ export function Contact() {
                 <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#FF8A75] uppercase">
                   05 — Contact
                 </p>
-                <h2 className="font-display text-3xl leading-[1.08] font-semibold tracking-[-0.035em] sm:text-4xl lg:text-5xl">
+                <h2 className="font-display text-[clamp(1.75rem,5.5vw,3rem)] leading-[1.08] font-semibold tracking-[-0.035em]">
                   Have an interesting problem to solve?
                 </h2>
                 <p className="text-sm leading-relaxed text-[#CFC6BF] sm:text-base">
@@ -159,13 +159,13 @@ export function Contact() {
                 </p>
 
                 <div className="space-y-3 pt-2">
-                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/12 bg-white/[0.06] px-4 py-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/12 bg-white/[0.06] px-3.5 py-3 sm:flex-nowrap sm:gap-3 sm:px-4 sm:py-3.5">
                     <a
                       href={`mailto:${personalInfo.email}`}
-                      className="flex min-w-0 items-center gap-3"
+                      className="flex min-w-0 items-center gap-2.5 sm:gap-3"
                     >
                       <Mail className="h-4 w-4 shrink-0 text-[#FF8A75]" aria-hidden="true" />
-                      <span className="truncate text-sm font-medium text-white">
+                      <span className="break-all text-xs font-medium text-white sm:truncate sm:text-sm">
                         {personalInfo.email}
                       </span>
                     </a>
@@ -207,6 +207,7 @@ export function Contact() {
                 <div className="pt-2">
                   <SocialLinks
                     links={personalInfo.socials.filter((s) => s.id !== "email")}
+                    tone="dark"
                   />
                 </div>
               </div>
@@ -216,10 +217,10 @@ export function Contact() {
                 <form
                   onSubmit={handleSubmit(onSubmit)}
                   noValidate
-                  className="space-y-5 rounded-3xl bg-white p-6 text-[var(--text-primary)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] sm:p-8"
+                  className="space-y-2 rounded-2xl bg-white p-4 text-[var(--text-primary)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] sm:space-y-2.5 sm:rounded-3xl sm:p-8"
                   aria-label="Contact form"
                 >
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2">
                     <div className="space-y-1.5">
                       <label
                         htmlFor="contact-name"
@@ -236,15 +237,17 @@ export function Contact() {
                         aria-describedby={errors.name ? "contact-name-error" : undefined}
                         {...register("name")}
                         className={cn(
-                          "h-11 w-full rounded-xl border bg-[#F9F7F4] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)] focus:bg-white focus:outline-none",
+                          "h-11 w-full rounded-xl border bg-[#F9F7F4] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-all focus:border-[var(--accent-primary)] focus:bg-white focus:ring-1 focus:ring-[var(--accent-primary)] focus:outline-none focus-visible:border-[var(--accent-primary)] focus-visible:ring-1 focus-visible:ring-[var(--accent-primary)] focus-visible:outline-none",
                           errors.name ? "border-rose-500" : "border-[var(--border-strong)]",
                         )}
                       />
-                      {errors.name && (
-                        <p id="contact-name-error" role="alert" className="text-xs font-medium text-rose-600">
-                          {errors.name.message}
-                        </p>
-                      )}
+                      <div className="min-h-[18px]">
+                        {errors.name && (
+                          <p id="contact-name-error" role="alert" className="text-[11px] leading-tight font-medium text-rose-600">
+                            {errors.name.message}
+                          </p>
+                        )}
+                      </div>
                     </div>
 
                     <div className="space-y-1.5">
@@ -263,15 +266,17 @@ export function Contact() {
                         aria-describedby={errors.email ? "contact-email-error" : undefined}
                         {...register("email")}
                         className={cn(
-                          "h-11 w-full rounded-xl border bg-[#F9F7F4] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)] focus:bg-white focus:outline-none",
+                          "h-11 w-full rounded-xl border bg-[#F9F7F4] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-all focus:border-[var(--accent-primary)] focus:bg-white focus:ring-1 focus:ring-[var(--accent-primary)] focus:outline-none focus-visible:border-[var(--accent-primary)] focus-visible:ring-1 focus-visible:ring-[var(--accent-primary)] focus-visible:outline-none",
                           errors.email ? "border-rose-500" : "border-[var(--border-strong)]",
                         )}
                       />
-                      {errors.email && (
-                        <p id="contact-email-error" role="alert" className="text-xs font-medium text-rose-600">
-                          {errors.email.message}
-                        </p>
-                      )}
+                      <div className="min-h-[18px]">
+                        {errors.email && (
+                          <p id="contact-email-error" role="alert" className="text-[11px] leading-tight font-medium text-rose-600">
+                            {errors.email.message}
+                          </p>
+                        )}
+                      </div>
                     </div>
                   </div>
 
@@ -290,15 +295,17 @@ export function Contact() {
                       aria-describedby={errors.subject ? "contact-subject-error" : undefined}
                       {...register("subject")}
                       className={cn(
-                        "h-11 w-full rounded-xl border bg-[#F9F7F4] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)] focus:bg-white focus:outline-none",
+                        "h-11 w-full rounded-xl border bg-[#F9F7F4] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-all focus:border-[var(--accent-primary)] focus:bg-white focus:ring-1 focus:ring-[var(--accent-primary)] focus:outline-none focus-visible:border-[var(--accent-primary)] focus-visible:ring-1 focus-visible:ring-[var(--accent-primary)] focus-visible:outline-none",
                         errors.subject ? "border-rose-500" : "border-[var(--border-strong)]",
                       )}
                     />
-                    {errors.subject && (
-                      <p id="contact-subject-error" role="alert" className="text-xs font-medium text-rose-600">
-                        {errors.subject.message}
-                      </p>
-                    )}
+                    <div className="min-h-[18px]">
+                      {errors.subject && (
+                        <p id="contact-subject-error" role="alert" className="text-[11px] leading-tight font-medium text-rose-600">
+                          {errors.subject.message}
+                        </p>
+                      )}
+                    </div>
                   </div>
 
                   <div className="space-y-1.5">
@@ -316,15 +323,17 @@ export function Contact() {
                       aria-describedby={errors.message ? "contact-message-error" : undefined}
                       {...register("message")}
                       className={cn(
-                        "w-full resize-y rounded-xl border bg-[#F9F7F4] px-3.5 py-3 text-sm leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent-primary)] focus:bg-white focus:outline-none",
+                        "w-full resize-y rounded-xl border bg-[#F9F7F4] px-3.5 py-3 text-sm leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-all focus:border-[var(--accent-primary)] focus:bg-white focus:ring-1 focus:ring-[var(--accent-primary)] focus:outline-none focus-visible:border-[var(--accent-primary)] focus-visible:ring-1 focus-visible:ring-[var(--accent-primary)] focus-visible:outline-none",
                         errors.message ? "border-rose-500" : "border-[var(--border-strong)]",
                       )}
                     />
-                    {errors.message && (
-                      <p id="contact-message-error" role="alert" className="text-xs font-medium text-rose-600">
-                        {errors.message.message}
-                      </p>
-                    )}
+                    <div className="min-h-[18px]">
+                      {errors.message && (
+                        <p id="contact-message-error" role="alert" className="text-[11px] leading-tight font-medium text-rose-600">
+                          {errors.message.message}
+                        </p>
+                      )}
+                    </div>
                   </div>
 
                   {submitState.status === "success" && (

@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
+import { Environment, Lightformer } from "@react-three/drei";
 import { ArrowUpRight, RotateCw } from "lucide-react";
 import { TerminalCube } from "@/components/three/FloatingCore";
 import { CUBE_FACES } from "@/components/three/cubeFaces";
@@ -34,6 +34,7 @@ class CanvasErrorBoundary extends React.Component<
 export default function HeroScene() {
   const [contextLost, setContextLost] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [presetVersion, setPresetVersion] = useState(0);
   const scrollProgressRef = useRef(0);
 
   const activeFace = CUBE_FACES[activeIndex] ?? CUBE_FACES[0]!;
@@ -48,20 +49,30 @@ export default function HeroScene() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const handleSelectFace = useCallback((idx: number) => {
+    setActiveIndex(idx);
+    setPresetVersion((v) => v + 1);
+  }, []);
+
+  const handleCycle = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % CUBE_FACES.length);
+    setPresetVersion((v) => v + 1);
+  }, []);
+
+  const handleFreeFaceChange = useCallback((idx: number) => {
+    setActiveIndex(idx);
+  }, []);
+
   if (contextLost) {
     return <SceneFallback />;
   }
 
-  const handleCycle = () => {
-    setActiveIndex((prev) => (prev + 1) % CUBE_FACES.length);
-  };
-
   return (
     <CanvasErrorBoundary fallback={<SceneFallback />}>
-      <div className="relative mx-auto w-full max-w-[440px] space-y-4">
-        {/* 3D IDE Glass Cube Stage */}
+      <div className="relative mx-auto w-full max-w-[460px] space-y-4">
+        {/* 3D IDE Glass Cube Stage — Drag anywhere to rotate freely */}
         <div
-          className="relative aspect-square w-full max-h-[380px] mx-auto"
+          className="relative mx-auto aspect-square max-h-[310px] w-full cursor-grab touch-none active:cursor-grabbing sm:max-h-[420px]"
           role="img"
           aria-label="Interactive 3D Terminal Glass Cube displaying DocuCheck, HireLens AI, Loop Learn, stack, stats, and contact details"
         >
@@ -70,9 +81,15 @@ export default function HeroScene() {
             aria-hidden="true"
           />
 
+          {/* Seamless soft CSS ground shadow — avoids WebGL ContactShadows plane edge/line */}
+          <div
+            className="pointer-events-none absolute bottom-3 left-1/2 h-10 w-[56%] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(41,32,28,0.22)_0%,rgba(41,32,28,0.08)_46%,transparent_74%)] blur-lg sm:bottom-4 sm:h-12"
+            aria-hidden="true"
+          />
+
           <Canvas
             dpr={[1, 1.75]}
-            camera={{ position: [0, 0.12, 4.9], fov: 38 }}
+            camera={{ position: [0, 0.12, 5.0], fov: 38 }}
             gl={{
               antialias: true,
               alpha: true,
@@ -121,51 +138,44 @@ export default function HeroScene() {
 
             <TerminalCube
               activeFaceIndex={activeIndex}
+              presetVersion={presetVersion}
+              onActiveFaceChange={handleFreeFaceChange}
               onCycleFace={handleCycle}
               scrollProgressRef={scrollProgressRef}
-            />
-
-            <ContactShadows
-              position={[0, -1.48, 0]}
-              opacity={0.28}
-              scale={5.2}
-              blur={2.4}
-              far={3.2}
-              color="#29201C"
             />
           </Canvas>
         </div>
 
-        {/* Crisp Interactive Face Switcher Control Bar */}
-        <div className="surface-card rounded-2xl p-3.5 sm:p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
-            <div className="flex items-center gap-2">
+        {/* Crisp Interactive Face Switcher Control Bar — balanced 3×2 grid with comfortable padding */}
+        <div className="surface-card rounded-2xl p-3.5 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--border-subtle)] pb-3 sm:gap-3 sm:pb-3.5">
+            <div className="flex min-w-0 items-center gap-2">
               <span
-                className="h-2 w-2 rounded-full"
+                className="h-2 w-2 shrink-0 rounded-full"
                 style={{ backgroundColor: activeFace.accent }}
                 aria-hidden="true"
               />
-              <span className="font-display text-sm font-semibold text-[var(--text-primary)]">
+              <span className="truncate font-display text-xs font-semibold text-[var(--text-primary)] sm:text-sm">
                 {activeFace.label}
               </span>
-              <span className="font-mono text-[10px] text-[var(--text-muted)]">
-                Face 0{activeIndex + 1}/06
+              <span className="shrink-0 font-mono text-[10px] text-[var(--text-muted)] sm:text-[11px]">
+                0{activeIndex + 1}/06
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={handleCycle}
                 aria-label="Flip cube to next face"
-                className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[#F9F7F4] px-2.5 font-mono text-[10px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[#F9F7F4] px-2.5 font-mono text-[10px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] sm:gap-1.5 sm:px-3 sm:text-[11px]"
               >
                 <RotateCw className="h-3 w-3" aria-hidden="true" />
                 Flip
               </button>
               <a
                 href={activeFace.href}
-                className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#171412] px-3 font-mono text-[10px] font-medium text-white transition-colors hover:bg-[var(--accent-primary)]"
+                className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#171412] px-2.5 font-mono text-[10px] font-medium whitespace-nowrap text-white transition-colors hover:bg-[var(--accent-primary)] sm:gap-1.5 sm:px-3.5 sm:text-[11px]"
               >
                 {activeFace.ctaLabel}
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -173,18 +183,18 @@ export default function HeroScene() {
             </div>
           </div>
 
-          <div className="mt-3 grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+          <div className="mt-3 grid grid-cols-3 gap-1.5 sm:mt-3.5 sm:gap-2">
             {CUBE_FACES.map((face, idx) => {
               const isSelected = idx === activeIndex;
               return (
                 <button
                   key={face.id}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => handleSelectFace(idx)}
                   className={cn(
-                    "cursor-pointer rounded-lg px-2 py-1.5 font-mono text-[10px] font-medium transition-all",
+                    "flex h-9 cursor-pointer items-center justify-center rounded-lg px-1.5 font-mono text-[10px] font-medium whitespace-nowrap transition-all sm:px-3 sm:text-[11px]",
                     isSelected
-                      ? "bg-[var(--accent-primary)] text-white shadow-[0_2px_8px_-2px_rgba(232,80,58,0.45)]"
+                      ? "bg-[var(--accent-primary)] text-white shadow-[0_2px_10px_-2px_rgba(232,80,58,0.5)]"
                       : "bg-[#F4F0EA] text-[var(--text-secondary)] hover:bg-[#EAE3D8] hover:text-[var(--text-primary)]",
                   )}
                 >

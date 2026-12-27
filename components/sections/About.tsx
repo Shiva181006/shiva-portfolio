@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { GraduationCap, Quote } from "lucide-react";
+import { ArrowUpRight, GraduationCap, Quote } from "lucide-react";
 import { personalInfo } from "@/data/personal";
 import { educationList } from "@/data/education";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -12,9 +12,9 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative border-t border-[var(--border-subtle)] bg-[#F2EEE8] py-20 lg:py-28"
+      className="relative border-t border-[var(--border-subtle)] bg-[#F2EEE8] py-14 sm:py-16 lg:py-20"
     >
-      <PageContainer className="space-y-12">
+      <PageContainer className="space-y-10">
         <ScrollReveal>
           <SectionHeading
             index="01"
@@ -38,7 +38,7 @@ export function About() {
                   priority={false}
                 />
               </div>
-              <div className="flex items-center justify-between gap-3 px-2 pt-4 pb-1.5">
+              <div className="flex items-center justify-between gap-3 px-2 pt-4 pb-3">
                 <div>
                   <p className="font-display text-sm font-semibold text-[var(--text-primary)]">
                     {personalInfo.name}
@@ -51,13 +51,54 @@ export function About() {
                   MCA &apos;26
                 </span>
               </div>
+
+              {/* Balanced quick-scan recruiter details filling the lower card space */}
+              <div className="mt-1 space-y-2.5 border-t border-[var(--border-subtle)] px-2 pt-3.5 pb-2">
+                {[
+                  { label: "Focus", value: "Full-Stack & AI Apps" },
+                  { label: "Core Stack", value: "React · Node · Gemini API" },
+                  { label: "Merit", value: "100% AKTU Fee Waiver" },
+                  { label: "Shortlist", value: "TCS Digital (NQT)" },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex items-center justify-between gap-3 text-xs"
+                  >
+                    <span className="font-mono text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                      {item.label}
+                    </span>
+                    <span className="text-right font-medium text-[var(--text-primary)]">
+                      {item.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-auto flex items-center justify-between gap-3 rounded-2xl bg-[#F6F2EC] px-3.5 py-2.5">
+                <span className="inline-flex items-center gap-2 font-mono text-[10px] font-medium text-[var(--text-secondary)]">
+                  <span
+                    className="h-2 w-2 rounded-full bg-[var(--accent-tertiary)]"
+                    aria-hidden="true"
+                  />
+                  {personalInfo.availability.active ? "Open to Roles" : "Available"}
+                </span>
+                <a
+                  href={personalInfo.resume.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[var(--accent-primary)] transition-colors hover:underline"
+                >
+                  Resume
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </ScrollReveal>
 
           {/* Bio + KPI + Vivid Coral Quote */}
           <div className="grid grid-cols-1 gap-5 lg:col-span-8">
             <ScrollReveal delay={0.05}>
-              <div className="surface-card space-y-4 rounded-3xl p-6 sm:p-8">
+              <div className="surface-card space-y-4 rounded-2xl p-5 sm:rounded-3xl sm:p-8">
                 {personalInfo.bioParagraphs.map((paragraph, idx) => (
                   <p
                     key={idx}

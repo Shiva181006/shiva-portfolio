@@ -57,6 +57,36 @@ export const journeyTimeline: TimelineEntry[] = [
       "Awarded a 100% AKTU tuition fee waiver for academic excellence, maintained 100% attendance across three consecutive semesters, and received INR 15,000 in institutional awards.",
   },
   {
+    id: "looplearn-entry",
+    period: "Project · 03",
+    kind: "project",
+    title: "Built Loop Learn — Spaced Repetition Platform",
+    organization: "React.js · JavaScript · SCSS · Local Storage",
+    meta: "Frontend Build",
+    description:
+      "Created a coding problem revision workspace with a 4-11-21-day spaced repetition algorithm, persistent Local Storage tracking, and smart revision reminders.",
+  },
+  {
+    id: "hirelens-entry",
+    period: "Project · 02",
+    kind: "project",
+    title: "Built HireLens AI — Interview Preparation Platform",
+    organization: "React.js · Node.js · Express.js · MongoDB · Gemini API",
+    meta: "Live Demo",
+    description:
+      "Developed a full-stack AI interview preparation platform featuring resume parsing, job-description matching, skill extraction, JWT-authenticated REST APIs, and 7-day preparation plans.",
+  },
+  {
+    id: "docucheck-entry",
+    period: "Project · 01",
+    kind: "project",
+    title: "Built DocuCheck — AI Document Verification Platform",
+    organization: "React · Node.js · Express · MongoDB · Gemini API · Zod",
+    meta: "Featured · 65 Tests",
+    description:
+      "Engineered a hybrid AI and deterministic rule-engine verification platform with schema validation, caching, model failover, Aadhaar masking, encryption at rest, 24-hour auto-retention, and bilingual fixing guidance.",
+  },
+  {
     id: "tcs-entry",
     period: "Milestone",
     kind: "achievement",
