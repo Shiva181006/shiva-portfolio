@@ -7,6 +7,7 @@ import { ArrowUpRight, RotateCw } from "lucide-react";
 import { TerminalCube } from "@/components/three/FloatingCore";
 import { CUBE_FACES } from "@/components/three/cubeFaces";
 import { SceneFallback } from "@/components/three/SceneFallback";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { cn } from "@/lib/utils";
 
 interface BoundaryState {
@@ -147,7 +148,8 @@ export default function HeroScene() {
         </div>
 
         {/* Crisp Interactive Face Switcher Control Bar — balanced 3×2 grid with comfortable padding */}
-        <div className="surface-card rounded-2xl p-3.5 sm:p-5">
+        <TiltCard className="rounded-2xl">
+          <div className="surface-card rounded-2xl p-3.5 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--border-subtle)] pb-3 sm:gap-3 sm:pb-3.5">
             <div className="flex min-w-0 items-center gap-2">
               <span
@@ -204,6 +206,7 @@ export default function HeroScene() {
             })}
           </div>
         </div>
+        </TiltCard>
       </div>
     </CanvasErrorBoundary>
   );

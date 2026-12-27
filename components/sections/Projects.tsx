@@ -10,6 +10,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { ProjectMockup } from "@/components/projects/ProjectMockup";
 import { ProjectDetails } from "@/components/projects/ProjectDetails";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { cn } from "@/lib/utils";
 
 interface StackingProjectCardProps {
@@ -264,9 +265,11 @@ function StackingProjectCard({
 
           {/* Right crisp interactive mockup panel */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl bg-white/[0.06] p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] backdrop-blur-sm">
-              <ProjectMockup mockup={project.mockup} />
-            </div>
+            <TiltCard className="rounded-2xl">
+              <div className="rounded-2xl bg-white/[0.06] p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] backdrop-blur-sm">
+                <ProjectMockup mockup={project.mockup} />
+              </div>
+            </TiltCard>
           </div>
         </div>
       </motion.article>

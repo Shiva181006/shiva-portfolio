@@ -11,6 +11,7 @@ import { skillCategories } from "@/data/skills";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { cn } from "@/lib/utils";
 
 const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -52,14 +53,18 @@ export function Skills() {
                   category.span === "wide" && "md:col-span-2 lg:col-span-2",
                 )}
               >
-                <div
-                  className={cn(
-                    "flex h-full flex-col justify-between rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5 sm:rounded-3xl sm:p-7",
-                    isSpotlight
-                      ? "bg-[#151210] text-white shadow-[0_24px_54px_-24px_rgba(23,20,18,0.45)] border border-white/10"
-                      : "surface-card surface-card-interactive",
-                  )}
+                <TiltCard
+                  spotlight={isSpotlight}
+                  className="rounded-2xl sm:rounded-3xl"
                 >
+                  <div
+                    className={cn(
+                      "flex h-full flex-col justify-between rounded-2xl p-5 transition-shadow duration-300 sm:rounded-3xl sm:p-7",
+                      isSpotlight
+                        ? "border border-white/10 bg-[#151210] text-white shadow-[0_24px_54px_-24px_rgba(23,20,18,0.45)]"
+                        : "surface-card surface-card-interactive",
+                    )}
+                  >
                   <div>
                     <div className="flex items-center gap-3.5">
                       <span
@@ -125,7 +130,8 @@ export function Skills() {
                       </span>
                     ))}
                   </div>
-                </div>
+                  </div>
+                </TiltCard>
               </ScrollReveal>
             );
           })}
