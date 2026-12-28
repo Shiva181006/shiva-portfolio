@@ -15,7 +15,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-svh w-full flex-col justify-between overflow-hidden bg-[linear-gradient(180deg,#FFFDFB_0%,#F8F4EE_100%)] pt-22 pb-8 sm:pt-28 sm:pb-10"
+      className="relative flex min-h-svh w-full flex-col justify-between overflow-hidden bg-transparent pt-22 pb-8 sm:pt-28 sm:pb-10"
     >
       {/* Subtle architectural dot grid + vibrant warm studio glows */}
       <div

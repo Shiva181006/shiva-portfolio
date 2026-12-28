@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "motion/react";
+import { useLenis } from "lenis/react";
 import { ArrowUpRight, CheckCircle2, Layers, X } from "lucide-react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import type { ProjectItem } from "@/types/portfolio";
@@ -20,6 +22,20 @@ export function ProjectDetails({
   open,
   onOpenChange,
 }: ProjectDetailsProps) {
+  const lenis = useLenis();
+
+  useEffect(() => {
+    if (!lenis) return;
+    if (open) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+    return () => {
+      lenis.start();
+    };
+  }, [open, lenis]);
+
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <AnimatePresence>
@@ -27,6 +43,7 @@ export function ProjectDetails({
           <Dialog.Portal forceMount>
             <Dialog.Overlay asChild>
               <motion.div
+                data-lenis-prevent
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -37,11 +54,12 @@ export function ProjectDetails({
 
             <Dialog.Content asChild>
               <motion.div
+                data-lenis-prevent
                 initial={{ opacity: 0, y: 20, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 14, scale: 0.98 }}
                 transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                className="fixed inset-x-4 top-1/2 z-[90] mx-auto max-h-[88svh] max-w-3xl -translate-y-1/2 overflow-y-auto rounded-3xl border border-[var(--border-strong)] bg-[#FFFDF9] p-6 shadow-[0_32px_90px_-24px_rgba(28,23,21,0.3)] sm:p-8"
+                className="fixed inset-x-4 top-1/2 z-[90] mx-auto max-h-[88svh] max-w-3xl -translate-y-1/2 overflow-y-auto overscroll-contain rounded-3xl border border-[var(--border-strong)] bg-[#FFFDF9] p-6 shadow-[0_32px_90px_-24px_rgba(28,23,21,0.3)] sm:p-8"
               >
                 <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
                   <div className="space-y-2">

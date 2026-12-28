@@ -28,7 +28,7 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="relative border-t border-[var(--border-subtle)] bg-[#F2EEE8] py-14 sm:py-16 lg:py-20"
+      className="relative border-t border-[var(--border-subtle)] bg-[#F2EEE8]/26 py-14 sm:py-16 lg:py-20"
     >
       <PageContainer className="space-y-10">
         <ScrollReveal>
@@ -59,7 +59,7 @@ export function Skills() {
                 >
                   <div
                     className={cn(
-                      "flex h-full flex-col justify-between rounded-2xl p-5 transition-shadow duration-300 sm:rounded-3xl sm:p-7",
+                      "flex h-full flex-col justify-start rounded-2xl p-5 transition-shadow duration-300 sm:rounded-3xl sm:p-7",
                       isSpotlight
                         ? "border border-white/10 bg-[#151210] text-white shadow-[0_24px_54px_-24px_rgba(23,20,18,0.45)]"
                         : "surface-card surface-card-interactive",
@@ -115,7 +115,7 @@ export function Skills() {
                     </p>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap gap-2">
+                  <div className="mt-5 flex flex-wrap gap-2">
                     {category.skills.map((skill) => (
                       <span
                         key={skill}

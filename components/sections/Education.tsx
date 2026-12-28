@@ -20,7 +20,7 @@ export function Education() {
   return (
     <section
       id="journey"
-      className="relative border-t border-[var(--border-subtle)] bg-[#FAF8F5] py-14 sm:py-16 lg:py-20"
+      className="relative border-t border-[var(--border-subtle)] bg-[#FAF8F5]/20 py-14 sm:py-16 lg:py-20"
     >
       <PageContainer>
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">

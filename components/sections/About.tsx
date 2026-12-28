@@ -13,7 +13,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative border-t border-[var(--border-subtle)] bg-[#F2EEE8] py-14 sm:py-16 lg:py-20"
+      className="relative border-t border-[var(--border-subtle)] bg-[#F2EEE8]/26 py-14 sm:py-16 lg:py-20"
     >
       <PageContainer className="space-y-10">
         <ScrollReveal>

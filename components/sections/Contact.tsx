@@ -130,7 +130,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative border-t border-[var(--border-subtle)] bg-[#FAF8F5] py-14 sm:py-16 lg:py-20"
+      className="relative border-t border-[var(--border-subtle)] bg-[#FAF8F5]/20 py-14 sm:py-16 lg:py-20"
     >
       <PageContainer>
         {/* Dramatic high-contrast dark invitation showcase container */}

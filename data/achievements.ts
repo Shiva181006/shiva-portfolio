@@ -54,6 +54,16 @@ export const achievements: AchievementItem[] = [
       "Received INR 15,000 in institutional awards recognizing academic consistency and discipline.",
     verifyUrl: null,
   },
+  {
+    id: "mca-honours",
+    title: "First Division Honours — MCA",
+    issuer: "PSIT Kanpur",
+    category: "Academic",
+    badge: "8.46 / 10 CGPA",
+    description:
+      "Achieved First Division Honours in Master of Computer Applications with an 8.46/10 CGPA.",
+    verifyUrl: null,
+  },
 ];
 
 export const certifications: AchievementItem[] = [

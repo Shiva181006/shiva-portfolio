@@ -2,8 +2,8 @@
 
 :root {
   /* Core Palette — WARM CANVAS / VERMILION CORAL (Stripe × Linear Light Craft) */
-  --bg-void: #f9f7f4;
-  --bg-surface: #f2eee8;
+  --bg-void: #ece5da;
+  --bg-surface: #e3dace;
   --bg-elevated: #ffffff;
   --bg-card: rgba(255, 255, 255, 0.92);
   --bg-glass: rgba(255, 255, 255, 0.84);
@@ -84,6 +84,14 @@ html.lenis body {
 
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 body {
@@ -189,8 +197,53 @@ section[id] {
   }
 }
 
+@keyframes aurora-drift-one {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 10%, 0) scale(1.08);
+  }
+}
+
+@keyframes aurora-drift-two {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-9%, 8%, 0) scale(1.1);
+  }
+}
+
+@keyframes aurora-drift-three {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, -10%, 0) scale(1.06);
+  }
+}
+
 .animate-gentle-float {
   animation: gentle-float 5.5s ease-in-out infinite;
+}
+
+.animate-aurora-one {
+  animation: aurora-drift-one 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-aurora-two {
+  animation: aurora-drift-two 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-aurora-three {
+  animation: aurora-drift-three 25s ease-in-out infinite;
+  will-change: transform;
 }
 
 ::-webkit-scrollbar {
@@ -213,7 +266,10 @@ section[id] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-gentle-float {
+  .animate-gentle-float,
+  .animate-aurora-one,
+  .animate-aurora-two,
+  .animate-aurora-three {
     animation: none !important;
   }
 
